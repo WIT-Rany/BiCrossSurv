@@ -1,0 +1,47 @@
+# Microsoft Office temporary files
+~$*.docx
+~$*.doc
+*.docx
+*.doc
+*.tmp
+*.temp
+
+# OS / editor noise
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Common data directories that should never be published
+data/
+dataset/
+datasets/
+raw_data/
+processed_data/
+private_data/
+supplementary_data/
+exports/
+results/
+
+# Common data file formats
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.jsonl
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.npy
+*.npz
+
+# Archives and bundles that may contain raw project assets
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
