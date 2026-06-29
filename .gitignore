@@ -44,3 +44,9 @@ results/
 *.rar
 *.tar
 *.gz
+
+# Allow synthetic public examples
+!examples/toy_clinical.csv
+!examples/toy_morphology.csv
+!examples/toy_survival.csv
+!examples/toy_patch_features.npy
