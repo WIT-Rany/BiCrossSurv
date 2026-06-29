@@ -1,6 +1,6 @@
 # BiCrossSurv: Cross-Modal Integration of Pathology, Clinical Variables, and Cell Morphology for Prostate Cancer-Specific Survival Prediction
 
-This repository contains the public code release scaffold for **BiCrossSurv**, a multimodal survival prediction framework for prostate cancer-specific prognosis.
+This repository contains the public code release of **BiCrossSurv**, a multimodal survival prediction framework for prostate cancer-specific prognosis.
 
 BiCrossSurv integrates:
 
@@ -19,6 +19,26 @@ This repository is intended to provide:
 - toy example files for reproducibility
 
 This repository does **not** publish any real patient-level data.
+
+## Current Code Coverage
+
+The repository currently includes public copies of the main experiment source files for:
+
+- multimodal survival models
+- unimodal and late-fusion baselines
+- training scripts for 5-fold experiments
+- evaluation and comparison scripts
+- attention visualization and interpretability scripts
+- utility shell scripts and model comparison configs
+
+Main code directories:
+
+- `models/`
+- `datasets/`
+- `train/`
+- `evaluation/`
+- `visualization/`
+- `configs/`
 
 ## Model Architecture
 
@@ -49,27 +69,41 @@ See:
 
 ## Training
 
-Example command:
+Example entry points:
 
 ```bash
 python train/train_bicrosssurv.py --config configs/train_config.yaml
+python train/train_mmap_dualpath_v2_fullbag_surv_5fold_ddp.py
+python train/train_concat_fullbag_surv_5fold_ddp.py
+python train/train_clinical_only_5fold.py
 ```
 
 ## Evaluation
 
-Example command:
+Example entry points:
 
 ```bash
 python evaluation/evaluate_survival.py --config configs/eval_config.yaml
+python evaluation/evaluate_oof_survival.py
+python evaluation/compare_oof_uno_cindex_multi.py
 ```
 
 ## Attention Visualization
 
-Example command:
+Example entry points:
 
 ```bash
 python visualization/attention_visualization.py --config configs/eval_config.yaml
+python visualization/visualize_bicrosssurv_guided_attention.py
+python visualization/make_case_interpretability_panel.py
 ```
+
+## Public Release Notes
+
+- Public copies were sanitized to remove server-specific absolute paths.
+- Example case identifiers in public-facing script comments were replaced with synthetic placeholders such as `P001`.
+- Real outputs, checkpoints, patient-level tables, and review artifacts were intentionally excluded.
+- Some scripts still reflect research-stage organization and may be further standardized in later cleanup passes.
 
 ## Data Availability
 
