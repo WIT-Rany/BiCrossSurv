@@ -1,7 +1,7 @@
 ﻿{
-  "LateFusion-Surv": "outcome/runs_concat_fullbag_5fold_ddp/oof_predictions_all_folds.csv",
-  "Clinical-only model": "outcome/runs_clinical_only_5fold/oof_predictions_all_folds.csv",
-  "Cell morphology-only model": "outcome/runs_cell_only_5fold/oof_predictions_all_folds.csv",
-  "Pathology-only model (mean pooling)": "outcome/runs_image_only_mean_fullbag_5fold_ddp/oof_predictions_all_folds.csv",
-  "Pathology-only model (AttnMIL pooling)": "outcome/runs_image_only_attnmil_fullbag_5fold_ddp/oof_predictions_all_folds.csv"
+  "LateFusion-Surv": "/path/to/latefusion_surv_oof_predictions.csv",
+  "Clinical-only model": "/path/to/clinical_only_oof_predictions.csv",
+  "Cell morphology-only model": "/path/to/cell_only_oof_predictions.csv",
+  "Pathology-only model (mean pooling)": "/path/to/pathology_mean_oof_predictions.csv",
+  "Pathology-only model (AttnMIL pooling)": "/path/to/pathology_attnmil_oof_predictions.csv"
 }

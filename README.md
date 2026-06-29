@@ -112,3 +112,7 @@ Due to institutional privacy regulations and restrictions on patient-level clini
 ## Citation
 
 If you use this repository, please cite the corresponding paper once the manuscript details are finalized.
+
+## License
+
+This repository is released under the MIT License. See `LICENSE`.

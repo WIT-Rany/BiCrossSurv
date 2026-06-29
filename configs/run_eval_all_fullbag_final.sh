@@ -2,8 +2,10 @@
 set -e
 
 BASE_DIR="."
-EVAL_SCRIPT="${BASE_DIR}/evaluate_oof_survival.py"
+EVAL_SCRIPT="${BASE_DIR}/evaluation/evaluate_oof_survival.py"
 OUT_BASE="${BASE_DIR}/outcome/eval_all_fullbag_final"
+
+# Replace the CSV paths below with your own exported OOF prediction files.
 
 mkdir -p "${OUT_BASE}"
 
@@ -28,27 +30,27 @@ run_one () {
 }
 
 run_one "dualpath_v2_fullbag" \
-  "${BASE_DIR}/outcome/runs_mmap_dualpath_v2_fullbag_5fold_ddp/oof_predictions_all_folds.csv" \
+  "/path/to/dualpath_v2_fullbag_oof_predictions.csv" \
   "${OUT_BASE}/dualpath_v2_fullbag"
 
 run_one "concat_fullbag" \
-  "${BASE_DIR}/outcome/runs_concat_fullbag_5fold_ddp/oof_predictions_all_folds.csv" \
+  "/path/to/concat_fullbag_oof_predictions.csv" \
   "${OUT_BASE}/concat_fullbag"
 
 run_one "clinical_only" \
-  "${BASE_DIR}/outcome/runs_clinical_only_5fold/oof_predictions_all_folds.csv" \
+  "/path/to/clinical_only_oof_predictions.csv" \
   "${OUT_BASE}/clinical_only"
 
 run_one "cell_only" \
-  "${BASE_DIR}/outcome/runs_cell_only_5fold/oof_predictions_all_folds.csv" \
+  "/path/to/cell_only_oof_predictions.csv" \
   "${OUT_BASE}/cell_only"
 
 run_one "image_only_mean_fullbag" \
-  "${BASE_DIR}/outcome/runs_image_only_mean_fullbag_5fold_ddp/oof_predictions_all_folds.csv" \
+  "/path/to/image_only_mean_fullbag_oof_predictions.csv" \
   "${OUT_BASE}/image_only_mean_fullbag"
 
 run_one "image_only_attnmil_fullbag" \
-  "${BASE_DIR}/outcome/runs_image_only_attnmil_fullbag_5fold_ddp/oof_predictions_all_folds.csv" \
+  "/path/to/image_only_attnmil_fullbag_oof_predictions.csv" \
   "${OUT_BASE}/image_only_attnmil_fullbag"
 
 echo "All evaluations finished."

@@ -2,8 +2,10 @@
 set -e
 
 BASE_DIR="."
-EVAL_SCRIPT="${BASE_DIR}/evaluate_oof_survival.py"
+EVAL_SCRIPT="${BASE_DIR}/evaluation/evaluate_oof_survival.py"
 OUT_BASE="${BASE_DIR}/outcome/eval_all_selected"
+
+# Replace the CSV paths below with your own exported OOF prediction files.
 
 mkdir -p "${OUT_BASE}"
 
@@ -28,23 +30,23 @@ run_one () {
 }
 
 run_one "dualpath_main" \
-  "${BASE_DIR}/outcome/runs_mmap_dualpath_5fold/oof_predictions_all_folds.csv" \
+  "/path/to/dualpath_main_oof_predictions.csv" \
   "${OUT_BASE}/dualpath_main"
 
 run_one "concat" \
-  "${BASE_DIR}/outcome/runs_concat_5fold/oof_predictions_all_folds.csv" \
+  "/path/to/concat_oof_predictions.csv" \
   "${OUT_BASE}/concat"
 
 run_one "clinical_only" \
-  "${BASE_DIR}/outcome/runs_clinical_only_5fold/oof_predictions_all_folds.csv" \
+  "/path/to/clinical_only_oof_predictions.csv" \
   "${OUT_BASE}/clinical_only"
 
 run_one "cell_only" \
-  "${BASE_DIR}/outcome/runs_cell_only_5fold/oof_predictions_all_folds.csv" \
+  "/path/to/cell_only_oof_predictions.csv" \
   "${OUT_BASE}/cell_only"
 
 run_one "image_only_mean" \
-  "${BASE_DIR}/outcome/runs_image_only_mean_5fold/oof_predictions_all_folds.csv" \
+  "/path/to/image_only_mean_oof_predictions.csv" \
   "${OUT_BASE}/image_only_mean"
 
 echo "All evaluations finished."
