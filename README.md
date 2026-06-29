@@ -1,33 +1,80 @@
-# Cross-Modal Integration of Pathology, Clinical Variables and Cell Morphology for Prostate Cancer-Specific Survival Prediction
+# BiCrossSurv: Cross-Modal Integration of Pathology, Clinical Variables, and Cell Morphology for Prostate Cancer-Specific Survival Prediction
 
-This repository is prepared for the code release of a prostate cancer prognosis study based on multimodal learning.
+This repository contains the public code release scaffold for **BiCrossSurv**, a multimodal survival prediction framework for prostate cancer-specific prognosis.
 
-## Paper overview
+BiCrossSurv integrates:
 
-The manuscript proposes **BiCrossSurv**, a multimodal survival prediction framework that integrates:
-
-- biopsy whole-slide images (WSIs)
+- biopsy whole-slide image features
 - clinical variables
 - cell morphology features
 
-According to the current abstract, the study includes **249 prostate cancer patients** and reports that BiCrossSurv outperforms unimodal, dual-modal, and late-fusion baselines in prognosis prediction.
+## Repository Scope
 
-## Main sections in the current draft
+This repository is intended to provide:
 
-1. Abstract
-2. Introduction
-3. Materials and Methods
-4. Results
-5. Discussion
-6. References
-7. Appendix
+- model implementation
+- training and evaluation pipelines
+- attention visualization and perturbation analysis scripts
+- input format documentation
+- toy example files for reproducibility
 
-## Release policy
+This repository does **not** publish any real patient-level data.
 
-- Experimental code can be released in this repository.
-- Experimental data is not published in this repository.
-- The manuscript source file is currently kept local and is not included in the initial remote upload.
+## Model Architecture
 
-## Suggested structure
+BiCrossSurv is designed to model cross-modal interactions among pathology, clinical, and morphology signals through bidirectional cross-modal attention, followed by survival risk prediction under a Cox objective.
 
-If code and documentation are added later, they can be organized into folders such as `src/`, `scripts/`, `figures/`, `docs/`, and `supplementary/`.
+## Installation
+
+### Option 1: pip
+
+```bash
+pip install -r requirements.txt
+```
+
+### Option 2: conda
+
+```bash
+conda env create -f environment.yml
+conda activate bicrosssurv
+```
+
+## Data Format
+
+See:
+
+- `docs/data_format.md`
+- `datasets/README.md`
+- `examples/`
+
+## Training
+
+Example command:
+
+```bash
+python train/train_bicrosssurv.py --config configs/train_config.yaml
+```
+
+## Evaluation
+
+Example command:
+
+```bash
+python evaluation/evaluate_survival.py --config configs/eval_config.yaml
+```
+
+## Attention Visualization
+
+Example command:
+
+```bash
+python visualization/attention_visualization.py --config configs/eval_config.yaml
+```
+
+## Data Availability
+
+Due to institutional privacy regulations and restrictions on patient-level clinical and pathological data, the raw biopsy WSIs, clinical records, survival outcomes, and cell morphology features used in this study are not publicly available. The source code, model implementation, and example data format are provided in this repository to facilitate reproducibility.
+
+## Citation
+
+If you use this repository, please cite the corresponding paper once the manuscript details are finalized.

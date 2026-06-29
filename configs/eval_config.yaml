@@ -1,0 +1,14 @@
+seed: 42
+device: cuda
+
+paths:
+  clinical_csv: /your/path/to/clinical.csv
+  morphology_csv: /your/path/to/morphology.csv
+  survival_csv: /your/path/to/survival.csv
+  patch_features_npy: /your/path/to/patch_features.npy
+  checkpoint: /your/path/to/model.pt
+  output_dir: outputs/eval
+
+evaluation:
+  batch_size: 8
+  num_bootstrap: 100

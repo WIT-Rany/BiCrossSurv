@@ -14,7 +14,6 @@ desktop.ini
 # Common data directories that should never be published
 data/
 dataset/
-datasets/
 raw_data/
 processed_data/
 private_data/

@@ -1,0 +1,22 @@
+seed: 42
+device: cuda
+
+paths:
+  clinical_csv: /your/path/to/clinical.csv
+  morphology_csv: /your/path/to/morphology.csv
+  survival_csv: /your/path/to/survival.csv
+  patch_features_npy: /your/path/to/patch_features.npy
+  output_dir: outputs/train
+
+model:
+  clinical_dim: 5
+  morphology_dim: 656
+  pathology_dim: 2048
+  hidden_dim: 256
+  dropout: 0.1
+
+training:
+  batch_size: 8
+  epochs: 50
+  learning_rate: 0.0001
+  weight_decay: 0.0001

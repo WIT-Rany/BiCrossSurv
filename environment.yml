@@ -1,0 +1,16 @@
+name: bicrosssurv
+channels:
+  - pytorch
+  - conda-forge
+dependencies:
+  - python=3.10
+  - numpy
+  - pandas
+  - pyyaml
+  - scikit-learn
+  - lifelines
+  - matplotlib
+  - tqdm
+  - pytorch
+  - torchvision
+  - pip
