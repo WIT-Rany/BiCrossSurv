@@ -1,8 +1,8 @@
 # BiCrossSurv: Integration of Biopsy Whole-Slide Images via Multimodal Deep Learning Enhances Prognosis Prediction in Prostate Cancer
 
-This repository contains the public code release of **BiCrossSurv**, a multimodal survival prediction framework for prostate cancer-specific prognosis.
+This repository contains the public code release of **BiCrossSurv**, developed for the study *Integration of Biopsy Whole-Slide Images via Multimodal Deep Learning Enhances Prognosis Prediction in Prostate Cancer*.
 
-BiCrossSurv integrates:
+BiCrossSurv integrates multimodal information from:
 
 - biopsy whole-slide image features
 - clinical variables
