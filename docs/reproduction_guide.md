@@ -1,26 +1,25 @@
-# Reproduction Guide
+# Reproduction scope
 
-## Recommended Public Release Workflow
+Use the README commands for an executable feature-level example. The Python
+package installs the model, loader, generator, training and evaluation modules.
+The synthetic test demonstrates software execution, not clinical validity.
 
-1. Replace scaffold files with the final model, preprocessing, training, and evaluation code.
-2. Keep all paths configurable through YAML files or command-line arguments.
-3. Verify that no patient identifiers, raw data, real feature matrices, or internal paths remain in the repository.
-4. Use only synthetic toy files in `examples/`.
-5. Run a clean end-to-end dry run using toy inputs before publication.
+The historical `train/train_mmap_dualpath_v2_fullbag_surv_5fold_ddp.py` and related
+scripts remain research snapshots with environment-specific paths/configuration.
+They are not the public quick-start entry point. Review their fold assignment,
+preprocessing, loss and checkpoint selection before interpreting any output.
+Patient-disjoint folds alone do not make a held-out score independent of model
+selection if that fold is also used to select the checkpoint.
 
-## Pre-Publication Checklist
+The portable demonstration uses a separate validation subset and does not
+retroactively change the evaluation of historical checkpoints. Its full-risk-set
+Breslow loss and small synthetic architecture dimensions are explicitly different
+training settings. It must not be described as reproducing the original reported
+performance. Exact study reproduction additionally needs authorized cohort data,
+feature preprocessing/group definitions, patch encoder and trained checkpoints,
+and the original software and split/configuration records.
 
-- remove hard-coded absolute paths
-- remove internal server names
-- remove real WSI filenames and case identifiers
-- remove debug outputs that reveal local file structure
-- confirm that `.pt`, `.npy`, `.csv`, and visualization outputs do not contain real data
-- confirm that repository history does not contain sensitive files
-
-## Suggested Commands
-
-```bash
-python train/train_bicrosssurv.py --config configs/train_config.yaml
-python evaluation/evaluate_survival.py --config configs/eval_config.yaml
-python visualization/attention_visualization.py --config configs/eval_config.yaml
-```
+Optional WSI extraction is documented separately. Cell segmentation and patch
+embedding extraction require their own models/environments and are not implemented
+by the fictional feature generator. Existing `configs/train_config.yaml` belongs
+to the old scaffold; the executable example reads its generated config.json.

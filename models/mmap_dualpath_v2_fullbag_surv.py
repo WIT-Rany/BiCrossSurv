@@ -1,3 +1,9 @@
+"""BiCrossSurv full-bag model. B: patients, N: patches, D: embedding width.
+
+Masks use True for valid tokens; PyTorch key_padding_mask uses the inverse.
+Forward returns scalar log-risk and intermediate attention/representation tensors.
+See docs/model_walkthrough.md for the five-vector fusion and tensor contracts.
+"""
 import torch
 import torch.nn as nn
 
@@ -9,6 +15,7 @@ class MaskedAttentionPool(nn.Module):
     mask: [B, N]  True=有效
     """
     def __init__(self, d_model: int, hidden_dim: int = 128, dropout: float = 0.1):
+        'Initialize MaskedAttentionPool layers and learned parameters.'
         super().__init__()
         self.score = nn.Sequential(
             nn.Linear(d_model, hidden_dim),
@@ -18,6 +25,8 @@ class MaskedAttentionPool(nn.Module):
         )
 
     def forward(self, x, mask=None):
+        # Mask before softmax so padding receives zero attention mass.
+        'Pool valid tokens to [B,D] and return [B,N] weights.'
         s = self.score(x).squeeze(-1)  # [B, N]
         if mask is not None:
             s = s.masked_fill(~mask, float("-inf"))
@@ -38,6 +47,7 @@ class BidirectionalCrossAttentionBlock(nn.Module):
     mask_b: [B, Nb]
     """
     def __init__(self, d_model=256, n_heads=4, dropout=0.1):
+        'Initialize BidirectionalCrossAttentionBlock layers and learned parameters.'
         super().__init__()
 
         self.a_to_b = nn.MultiheadAttention(
@@ -73,6 +83,7 @@ class BidirectionalCrossAttentionBlock(nn.Module):
 
     def forward(self, x_a, x_b, mask_a=None, mask_b=None):
         # A -> B：A 作为 query，B 作为 key/value
+        'Update both token sequences with cross-attention, residuals and feed-forward layers.'
         key_padding_mask_b = None if mask_b is None else ~mask_b
         out_a, attn_a2b = self.a_to_b(
             query=x_a,
@@ -105,6 +116,7 @@ class ClinicalTokenizer(nn.Module):
     每个变量是一个 scalar -> d_model
     """
     def __init__(self, num_clinical_features: int, d_model: int = 256, dropout: float = 0.1):
+        'Initialize ClinicalTokenizer layers and learned parameters.'
         super().__init__()
         self.num_clinical_features = num_clinical_features
 
@@ -140,6 +152,7 @@ class CellTokenizer(nn.Module):
     cell_group_dims: 每组维度列表，如 [10, 25, 80, ...]
     """
     def __init__(self, cell_group_dims, d_model: int = 256, dropout: float = 0.1):
+        'Initialize CellTokenizer layers and learned parameters.'
         super().__init__()
         self.cell_group_dims = cell_group_dims
 
@@ -190,6 +203,7 @@ class MMAPDualPathV2FullBagSurvNet(nn.Module):
         n_heads: int = 4,
         dropout: float = 0.2
     ):
+        'Initialize MMAPDualPathV2FullBagSurvNet layers and learned parameters.'
         super().__init__()
 
         self.d_cli = d_cli
@@ -314,6 +328,7 @@ class MMAPDualPathV2FullBagSurvNet(nn.Module):
         g_m2p, attn_pool_cell = self.cell_pool(cell_to_path_seq, cell_mask)
         g_p2m, attn_pool_p2m = self.path_pool_pm(path_to_cell_seq, patch_mask)
 
+        # Concatenation order is part of checkpoint compatibility; do not reorder.
         fused = torch.cat([g_p, g_c2p, g_p2c, g_m2p, g_p2m], dim=1)
         risk = self.head(fused).squeeze(1)
 
@@ -337,6 +352,8 @@ def cox_ph_loss(risk, time, event):
     """
     mini-batch Cox partial likelihood
     """
+    # Historical cumulative-risk-set loss; retained for checkpoint provenance.
+    # The portable example uses the explicit Breslow implementation in losses.py.
     order = torch.argsort(time, descending=True)
     risk = risk[order]
     event = event[order]

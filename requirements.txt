@@ -1,9 +1,10 @@
-numpy
-pandas
-pyyaml
-scikit-learn
-lifelines
-matplotlib
-torch
-torchvision
-tqdm
+# Feature-level training/demo and existing plotting utilities.
+numpy>=1.24,<3
+pandas>=2,<3
+scikit-learn>=1.3,<2
+lifelines>=0.27.8,<0.31
+torch>=2.1,<3
+torchvision>=0.16,<1
+matplotlib>=3.7,<4
+PyYAML>=6,<7
+tqdm>=4.65,<5

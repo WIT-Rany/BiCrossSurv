@@ -1,11 +1,8 @@
-"""BiCrossSurv model entry point."""
+"""Public entry point to the actual research model, preserving checkpoint keys.
 
+See docs/model_walkthrough.md for tensor dimensions and attention directions.
+"""
+from .mmap_dualpath_v2_fullbag_surv import MMAPDualPathV2FullBagSurvNet
 
-class BiCrossSurv:
-    """Placeholder model scaffold for the public release."""
-
-    def __init__(self, config=None):
-        self.config = config or {}
-
-    def forward(self, clinical, morphology, pathology):
-        raise NotImplementedError("Replace scaffold code with the full model implementation.")
+# This is the actual architecture, not a simplified demonstration network.
+BiCrossSurv = MMAPDualPathV2FullBagSurvNet

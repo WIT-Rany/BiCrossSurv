@@ -1,0 +1,11 @@
+# Core versions used for the verified CPU demonstration.
+# A compatible CPU or CUDA torch wheel may be chosen for the target machine.
+numpy==2.4.1
+pandas==2.3.3
+scikit-learn==1.8.0
+lifelines==0.30.1
+torch==2.9.1
+torchvision==0.24.1
+matplotlib==3.10.8
+PyYAML==6.0.3
+tqdm==4.67.1

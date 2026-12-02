@@ -1,0 +1,21 @@
+Validation date: 2026-12-02
+Base repository commit: 2d930156968a285ec3b774e322fc6a1a71aaf466
+Platform: Linux; existing Python 3.11 environment; CPU execution.
+Core versions: torch 2.9.1+cu128, torchvision 0.24.1, numpy 2.4.1,
+pandas 2.3.3, scikit-learn 1.8.0, lifelines 0.30.1.
+
+PASS: 3 numerical tests (Breslow event ties, masking/padding invariance,
+training-statistic immutability).
+PASS: generated 60 fictional patients; trained 3 epochs with actual research
+model; 36/12/12 train/validation/test patients; saved checkpoint and predictions.
+PASS: standalone evaluation agrees with saved test C-index.
+PASS: patient IDs unique across splits; saved preprocessing fit IDs match train;
+all risk groups use training median; reloaded checkpoint predictions agree.
+PASS: research model executable AST unchanged after stripping docstrings.
+PASS: optional WSI CLI imports and --help; no new WSI extraction claimed.
+PASS: wheel build with --no-deps --no-build-isolation; wheel installed into an
+isolated target without changing the existing Python environment.
+
+Limits: dependency resolution in a brand-new environment was not tested.
+Clinical study performance, all historical scripts and end-to-end WSI feature
+extraction were not validated by this synthetic execution check.

@@ -1,118 +1,56 @@
-# BiCrossSurv: Integration of Biopsy Whole-Slide Images via Multimodal Deep Learning Enhances Prognosis Prediction in Prostate Cancer
+# BiCrossSurv
 
-This repository contains the public code release of **BiCrossSurv**, developed for the study *Integration of Biopsy Whole-Slide Images via Multimodal Deep Learning Enhances Prognosis Prediction in Prostate Cancer*.
+Multimodal survival prediction from pathology feature bags, clinical variables,
+and grouped cell-morphology features. The working example below calls the actual
+`MMAPDualPathV2FullBagSurvNet` model through `models/bicrosssurv.py`.
 
-BiCrossSurv integrates multimodal information from:
+## Install and run a complete example
 
-- biopsy whole-slide image features
-- clinical variables
-- cell morphology features
-
-## Repository Scope
-
-This repository is intended to provide:
-
-- model implementation
-- training and evaluation pipelines
-- attention visualization and perturbation analysis scripts
-- input format documentation
-- toy example files for reproducibility
-
-This repository does **not** publish any real patient-level data.
-
-## Current Code Coverage
-
-The repository currently includes public copies of the main experiment source files for:
-
-- multimodal survival models
-- unimodal and late-fusion baselines
-- training scripts for 5-fold experiments
-- evaluation and comparison scripts
-- attention visualization and interpretability scripts
-- utility shell scripts and model comparison configs
-
-Main code directories:
-
-- `models/`
-- `datasets/`
-- `train/`
-- `evaluation/`
-- `visualization/`
-- `configs/`
-
-## Model Architecture
-
-BiCrossSurv is designed to model cross-modal interactions among pathology, clinical, and morphology signals through bidirectional cross-modal attention, followed by survival risk prediction under a Cox objective.
-
-## Installation
-
-### Option 1: pip
+Use Python 3.10 or later in a clean virtual environment. Install a compatible
+PyTorch/torchvision pair for your hardware if needed; the example uses CPU.
+From the repository root:
 
 ```bash
-pip install -r requirements.txt
+python -m venv .venv
+# Linux/macOS: source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pip install -e . --no-deps
+python -m examples.make_dummy_data --output-dir demo_data
+python -m train.train_bicrosssurv --config demo_data/config.json --output-dir demo_run
+python -m evaluation.evaluate_survival --predictions demo_run/predictions.csv --split test
+python -m unittest discover -s tests -v
 ```
 
-### Option 2: conda
+Use new output directories when repeating these commands. The generator creates
+60 fictional patients and small variable-length numeric feature bags. No clinical
+records or WSI pixels are included. Its performance is an execution check, not a
+clinical result or reproduction of the manuscript's C-index.
 
-```bash
-conda env create -f environment.yml
-conda activate bicrosssurv
-```
+The run saves `model.pt`, `preprocessing.json`, `config.json`, `history.csv`,
+`splits.csv`, `predictions.csv`, and `metrics.json`. Higher risk means shorter
+predicted survival. Train/validation/test membership is patient-disjoint;
+preprocessing uses training patients, checkpoint selection uses validation
+C-index, and test risk groups use the selected model's training median.
 
-## Data Format
+## Use another dataset
 
-See:
+Follow [data format](docs/data_format.md), copy the generated JSON configuration,
+and explicitly specify your predictor columns and morphology group dimensions.
+The demonstration fits a whole training subset in memory to preserve Cox risk
+sets; large real WSI bags need a separately validated memory-aware training
+implementation. Do not assume this small example scales to complete clinical bags.
 
-- `docs/data_format.md`
-- `datasets/README.md`
-- `examples/`
+## Documentation
 
-## Training
+- [Model and code walkthrough](docs/model_walkthrough.md)
+- [Reproduction scope and historical scripts](docs/reproduction_guide.md)
+- [Automated WSI preprocessing and exact defaults](docs/wsi_preprocessing.md)
+- [Validation evidence](docs/validation_report.txt)
 
-Example entry points:
-
-```bash
-python train/train_bicrosssurv.py --config configs/train_config.yaml
-python train/train_mmap_dualpath_v2_fullbag_surv_5fold_ddp.py
-python train/train_concat_fullbag_surv_5fold_ddp.py
-python train/train_clinical_only_5fold.py
-```
-
-## Evaluation
-
-Example entry points:
-
-```bash
-python evaluation/evaluate_survival.py --config configs/eval_config.yaml
-python evaluation/evaluate_oof_survival.py
-python evaluation/compare_oof_uno_cindex_multi.py
-```
-
-## Attention Visualization
-
-Example entry points:
-
-```bash
-python visualization/attention_visualization.py --config configs/eval_config.yaml
-python visualization/visualize_bicrosssurv_guided_attention.py
-python visualization/make_case_interpretability_panel.py
-```
-
-## Public Release Notes
-
-- Public copies were sanitized to remove server-specific absolute paths.
-- Example case identifiers in public-facing script comments were replaced with synthetic placeholders such as `P001`.
-- Real outputs, checkpoints, patient-level tables, and review artifacts were intentionally excluded.
-- Some scripts still reflect research-stage organization and may be further standardized in later cleanup passes.
-
-## Data Availability
-
-Due to institutional privacy regulations and restrictions on patient-level clinical and pathological data, the raw biopsy WSIs, clinical records, survival outcomes, and cell morphology features used in this study are not publicly available. The source code, model implementation, and example data format are provided in this repository to facilitate reproducibility.
-
-## Citation
-
-If you use this repository, please cite the corresponding paper once the manuscript details are finalized.
-
-## License
-
-This repository is released under the MIT License. See `LICENSE`.
+The historical research scripts are retained for traceability. Some legacy
+feature extraction entries remain scaffolds and are not commands for the working
+example. The private cohort, trained weights and all upstream feature extractors
+are not bundled; this release does not promise exact reproduction of 0.7767.
+The existing small CSV examples are format illustrations; `make_dummy_data`
+creates the internally consistent runnable example.
